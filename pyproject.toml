@@ -1,0 +1,173 @@
+# ==============================================================================
+# PROJECT METADATA  ← the only section you must fill in before first use
+# ==============================================================================
+[project]
+name = "test_rig"           
+version = "0.1.0"
+description = "A repository for creating testing data for grafana dashboards."  
+readme = "README.md"
+authors = [
+    {name = "Michael", email = "msle237.lees@gmail.com"},  
+]
+license = "GPL-3.0-or-later"               
+repository = "https://github.com/msle237-lees/test_rig" 
+requires-python = ">=3.12"           
+
+# ==============================================================================
+# RUNTIME DEPENDENCIES  ← add/remove/pin as needed
+# Run `uv add <pkg>` to keep this in sync automatically.
+# Add a comment when pinning a specific version (e.g. security fix, compat)
+# ==============================================================================
+dependencies = [
+    "filelock>=3.16",
+    "requests>=2.33.0",
+    "urllib3>=2.3",
+    "pygments>=2.19",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Tell hatchling where the package lives (src layout)
+[tool.hatch.build.targets.wheel]
+packages = ["src/test_rig"]  
+
+# ==============================================================================
+# ENTRY POINTS  ← uncomment and fill in when you're ready to add a CLI
+# The key is the shell command name; the value is module:function.
+# ==============================================================================
+[project.scripts]
+test_rig = "test_rig.__main__:main"
+
+# ==============================================================================
+# OPTIONAL DEPENDENCY GROUPS
+# Add or remove groups to match your project's needs.
+# All groups in `default-groups` are installed by `uv sync` automatically.
+# ==============================================================================
+[dependency-groups]
+dev = [
+    "codecov>=2.1.13",
+    "mypy>=1.14.1",
+    "nbqa>=1.9.1",
+    "pip>=25.0",
+    "pip-audit>=2.7.3",
+    "pre-commit>=4.1.0",
+    "pytest>=8.3.4",
+    "pytest-asyncio>=0.25.2",
+    "pytest-cov>=6.0.0",
+    "pytest-mock>=3.14.0",
+    "ruff>=0.9",
+]
+docs = [
+    "jinja2>=3.1.6",
+    "pygments>=2.19",
+    "mkdocs>=1.6.0",
+    "mkdocs-material>=9.5.15",
+    "pymdown-extensions>=10.14",
+    "mkdocstrings>=0.24.1",
+    "mkdocstrings-python>=1.10.0",
+    "ipykernel>=6.29.5",
+    "ipython>=8.31.0",
+]
+
+# , "docs"
+[tool.uv]
+default-groups = ["dev"]
+
+# ==============================================================================
+# TOOL CONFIG  ← generally safe to leave as-is; tweak line lengths if needed
+# ==============================================================================
+
+[tool.mypy]
+follow_imports = "normal"
+ignore_missing_imports = false
+install_types = true
+pretty = true
+non_interactive = true
+allow_untyped_defs = false
+no_implicit_optional = true
+check_untyped_defs = true
+namespace_packages = true
+explicit_package_bases = true
+warn_unused_configs = true
+allow_subclassing_any = false
+allow_untyped_calls = false
+allow_incomplete_defs = false
+allow_untyped_decorators = false
+warn_redundant_casts = true
+warn_unused_ignores = true
+implicit_reexport = false
+strict_equality = true
+extra_checks = true
+mypy_path = "src"
+
+[tool.ruff]
+include = ["*.py", "pyproject.toml", "*.ipynb"]
+exclude = []
+line-length = 120
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = [
+    "A",   # flake8-builtins
+    "B",   # flake8-bugbear
+    "COM", # flake8-commas
+    "C4",  # flake8-comprehensions
+    "RET", # flake8-return
+    "SIM", # flake8-simplify
+    "ICN", # flake8-import-conventions
+    "Q",   # flake8-quotes
+    "RSE", # flake8-raise
+    "D",   # pydocstyle
+    "E",   # pycodestyle
+    "F",   # pyflakes
+    "I",   # isort
+    "W",   # pycodestyle
+    "N",   # pep8-naming
+    "ERA", # eradicate
+    "PL",  # pylint
+]
+fixable = ["A", "B", "COM", "C4", "RET", "SIM", "ICN", "Q", "RSE", "D", "E", "F", "I", "W", "N", "ERA", "PL"]
+ignore = [
+    "B905",    # zip() without strict=
+    "E501",    # line too long (handled by formatter)
+    "D203",    # 1 blank line before class docstring (conflicts with D211)
+    "D213",    # Multi-line docstring at second line (conflicts with D212)
+    "PLR2004", # Magic numbers
+    "PLR0913", # Too many arguments
+    "COM812",  # Missing trailing comma (conflicts with formatter)
+    "ERA001",  # Commented-out code (too many false positives)
+    "A001",    # Shadowing builtin `input` (common in ML code)
+    "A002",    # Shadowing builtin `input` in function args
+    "D301",    # r-strings in docstrings with backslashes
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["E402", "F401", "F403", "F811"]
+"tests/*"     = ["D103", "D105", "D107"]  # undocumented public/magic methods OK in tests
+
+[tool.ruff.lint.pep8-naming]
+ignore-names = ["X*", "setUp"]
+
+[tool.ruff.lint.isort]
+lines-after-imports = 2
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"  # TODO: "google" or "pep257" are the other options
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 88
+
+[tool.pytest.ini_options]
+markers = [
+    "integration_test: marks tests as integration tests",
+]
+
+[tool.coverage.run]
+source = ["src/test_rig"]
+omit   = ["tests/*", "*__init__.py"]
